@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    background-color: #050505; /* Deep dark background */
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none; /* Let clicks pass through to the content */
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    padding: 2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(5,5,5,0.9), transparent);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 300;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #00d2ff;
+}
+
+.hero {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 10%;
+    position: relative; /* For absolutely positioned children if needed */
+}
+
+#draggableText {
+    position: absolute;
+    left: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: grab;
+    user-select: none; /* Prevent text selection while dragging */
+    transition: text-shadow 0.3s ease;
+    z-index: 10;
+}
+
+#draggableText.grabbing {
+    cursor: grabbing;
+    text-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+}
+
+#draggableText h1 {
+    font-size: 5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: -webkit-linear-gradient(45deg, #00d2ff, #3a7bd5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    pointer-events: none; /* Let drag events pass to parent div */
+}
+
+#draggableText p {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #a0a0a0;
+    max-width: 600px;
+    margin-bottom: 2rem;
+    pointer-events: none;
+}
+
+.status-msg {
+    font-size: 0.9rem;
+    color: #ffcc00;
+    background: rgba(255, 204, 0, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 204, 0, 0.3);
+}
+
+.status-msg.hidden {
+    display: none;
+}

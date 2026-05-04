@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- MediaPipe dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hidden video element for camera capture -->
+    <video class="input_video" style="display: none;"></video>
+    
+    <!-- Interactive Background -->
+    <canvas class="output_canvas" id="canvas"></canvas>
+    
+    <!-- Portfolio Content -->
+    <main class="content">
+        <header>
+            <nav>
+                <div class="logo">Dinuka</div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div id="draggableText">
+                <h1>Creative Developer</h1>
+                <p>Bringing ideas to life through code, motion, and interaction.</p>
+            </div>
+            <div class="status-msg" id="statusMsg">Initializing Hand Tracking... Please allow camera access.</div>
+        </section>
+        
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
